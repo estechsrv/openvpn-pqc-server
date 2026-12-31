@@ -1,0 +1,19 @@
+# Example client template: /etc/openvpn/server/client-common.txt
+# ovpn.sh appends the client certificate, private key, CA certificate and tls-crypt key.
+client
+dev tun
+proto tcp
+remote vpn.example.com 443
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+remote-cert-tls server
+auth SHA512
+cipher AES-256-GCM
+tls-client
+tls-version-min 1.3
+tls-ciphersuites TLS_AES_256_GCM_SHA384
+tls-groups SecP384r1MLKEM1024:X25519MLKEM768:X25519
+ignore-unknown-option block-outside-dns
+verb 3
